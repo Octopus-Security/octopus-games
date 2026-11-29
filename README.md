@@ -6,15 +6,38 @@ per-account goals and remappable controls.
 Node + Express, Sequelize over SQLite, single sign-on shared with the rest of
 the estate.
 
-## Layout
+## Map
 
 ```
-server/index.js      routes and SSO wiring
-server/database.js   models and migrations
-server/multiplayer/  challenges, invite links, live matches (see MULTIPLAYER.md)
-shared/<type>/       pure game engines loaded by server and client (chess, pool)
-shared/bots/         computer opponents (classic search, run in the browser; see MULTIPLAYER.md)
+server/index.js        routes and SSO wiring
+server/routes/         routers split out of index.js (crafting)
+server/database.js     models and migrations
+server/multiplayer/    challenges, invite links, live matches (see MULTIPLAYER.md)
+shared/<type>/         pure game engines loaded by server and client (chess, pool)
+shared/bots/           computer opponents (classic search, run in the browser; see MULTIPLAYER.md)
+client/src/Hub.ts      the arcade: the GAMES list, categories, search
+client/src/games/<slug>/  one arcade game: index.ts (launch) + logic.js (pure, tested)
+client/src/play/       board games: one shared screen (gameScreen.ts), online, local and vs computer
+client/src/gameIcons.js   per-game tab icon
+test/                  node --test; boots.test.js loads the real entrypoint
 ```
+
+## Adding things
+
+- **An arcade game.** Make `client/src/games/<slug>/` with `index.ts` exporting a
+  `launch<Name>(hub, user)` and the rules in a pure `logic.js` you can test. Import it in
+  `client/src/Hub.ts` and add an entry to `GAMES` (slug, title, description, emoji, category,
+  `available`, `launch`). Give it a tab icon in `client/src/gameIcons.js`
+  (`test/game-icons.test.js`). Read input through the binding layer, never a fixed key (see
+  *Controls are remappable* below). Progress goes through the per-game save API
+  (`test/game-saves.test.js`).
+- **A two-player game type.** A pure engine in `shared/<type>/`, registered through the game-type
+  plugin interface in `MULTIPLAYER.md`, then drawn into `client/src/play/gameScreen.ts` like
+  chess and pool.
+- **An API route.** In `server/index.js`, or a router in `server/routes/` mounted there. Decide
+  whose rows it returns (see *Per-account, not global*).
+- **A column.** In `server/database.js`, additive only (see *Migrations*).
+- **Tests.** `npm test`. `test/boots.test.js` evaluates the real entrypoint.
 
 ## Client UI
 
