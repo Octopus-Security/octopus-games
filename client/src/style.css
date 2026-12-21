@@ -193,6 +193,7 @@ input, select, textarea { font-size: 16px; }
     grid-template-rows: auto auto minmax(0, 1fr) auto auto auto;
     grid-template-areas: "banner" "top" "stage" "bot" "tools" "side";
   }
+  /* layout-ok: neg-margin — 12px sits inside the 16px page gutter, so the board stays on screen (4px inset at 320px) and the stacked rows keep it off the banner and cards */
   .g-play[data-kind="chess"] .g-stage { margin-inline: -12px; }
 }
 
@@ -234,6 +235,7 @@ input, select, textarea { font-size: 16px; }
 
 /* player panels */
 .g-player {
+  /* layout-ok: grid-auto-track — side tracks are a fixed-size disc and a short chip ("To move"); the name is minmax(0, 1fr) with ellipsis, and the chip is hidden below 900px */
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 2px 12px;
   padding: 10px 14px; border-radius: 16px; background: var(--o-surface); border: 2px solid var(--o-border);
   transition: border-color var(--o-dur), box-shadow var(--o-dur), background var(--o-dur);
