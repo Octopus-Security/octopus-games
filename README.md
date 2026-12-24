@@ -6,6 +6,102 @@ per-account goals and remappable controls.
 Node + Express, Sequelize over SQLite, single sign-on shared with the rest of
 the estate.
 
+## Using it
+
+1. **Play chess or pool against the computer.**
+    1. Open the app from the hub.
+    2. Tap **Board games** at the top.
+    3. Find the **Chess** card or the **Pool** card.
+    4. On that card, tap **vs Computer**.
+    5. On the **Pool** card only, choose **8-ball** or **9-ball** under **Game**.
+    6. Choose **Easy**, **Medium** or **Hard** under **Difficulty**.
+    7. Choose your side under **You play** for chess, or under **Who breaks** for pool.
+    8. Tap **Start game**. It worked if the board fills the screen. Warning: this throws away any unfinished game of the same kind, so use **Resume** instead if you want to keep it.
+    9. To leave, tap **Back**. The unfinished game is offered again with a **Resume** button on the same card.
+
+2. **Play two people on one device.**
+    1. Tap **Board games** at the top.
+    2. On the **Chess** card or the **Pool** card, tap **Pass and play**.
+    3. Tap **Start (pass and play)**. Warning: this throws away any unfinished pass and play or computer game of the same kind.
+    4. Make your move.
+    5. Hand the device to the other person when the screen says it is their turn.
+    6. The other person taps **Ready, show the board**. The board appears.
+
+3. **Challenge another player online.**
+    1. Open the app from the hub.
+    2. Tap **Board games** at the top.
+    3. On the **Chess** card or the **Pool** card, tap **Online**.
+    4. Type the other player's username in the box under **Challenge a user**.
+    5. Tap **Challenge**. It worked if you see **Challenge sent**. The challenge stays open for 7 days.
+
+4. **Invite someone with a link.**
+    1. Open the app from the hub.
+    2. Tap **Board games** at the top.
+    3. On the **Chess** card or the **Pool** card, tap **Online**.
+    4. Tap **Create invite link**.
+    5. Tap **Copy invite link**. It worked if the button changes to **Link copied**.
+    6. Send the link to the other person. They can play as a guest, with no account.
+    7. Tap **Open game** to go to your board and wait for them.
+
+5. **Answer a challenge or return to a match.**
+    1. Open the app from the hub.
+    2. Tap **Board games** at the top.
+    3. Scroll down to **Incoming challenges**.
+    4. Tap **Accept** to start a challenge, or **Decline** to turn it down.
+    5. To return to a match, tap its line under **Your matches**. It says **your move** when it is your turn.
+
+6. **Take a shot in pool.**
+    1. Touch the table to aim.
+    2. Press on the power bar.
+    3. Drag left or down along the bar to add power.
+    4. Let go. It worked if the cue ball moves.
+
+7. **Play an arcade game.**
+    1. Open the app from the hub.
+    2. Tap **Arcade** at the top.
+    3. Find a game with the **Search games…** box or the category buttons.
+    4. Tap **Play** on its card. A card that says **No access** is not open to your account. **Octopus Punch** needs a keyboard.
+    5. To leave, tap **← Hub**.
+
+8. **Join a game server.**
+    1. Tap **Servers** at the top.
+    2. Tap **Refresh** to get the latest status.
+    3. Find a server card marked **Online**.
+    4. Copy the **Address** and the other join details on the card into your game.
+
+9. **Send a server to a friend.**
+    1. Tap **Servers** at the top.
+    2. Tap **Share** on the server's card.
+    3. Tap **Copy** beside **Shareable link**.
+    4. Paste the link to your friend.
+
+10. **Track what you need to craft a Terraria item.**
+    1. Open the app from the hub.
+    2. Tap **Reference** at the top.
+    3. Tap **Terraria Crafting**.
+    4. Type the item's name in the search box.
+    5. Tap **Get Recipe**. The recipe tree appears.
+    6. Tap **★ Save as Goal**.
+    7. Tap **My Goals**. Your item is listed there.
+    8. Tick each material when you have gathered it. The gathered count goes up.
+    9. To remove a goal, tap **Delete**. Warning: it is removed at once, with no confirm.
+
+11. **Look something up while you play.**
+    1. Tap **Reference** at the top.
+    2. Tap **Wiki Search**, **Pokédex**, **RoR2 Chars** or **Setup Guides**.
+    3. In **Wiki Search**, pick the game, type a word and tap the magnifying glass.
+    4. In **Pokédex**, type a name or number and tap **Look up**.
+
+12. **Keep your own list of game controls.**
+    1. Open the app from the hub.
+    2. Tap **Reference** at the top.
+    3. Tap **Controls**.
+    4. Tap the game's name.
+    5. Tap **Edit my binds**.
+    6. Change the keys in the boxes. This is a reference list and does not change what any game does.
+    7. Tap **Save**. It worked if you see **✓ Saved**.
+    8. **Reset to default** throws your changes away at once, with no confirm.
+
 ## Map
 
 ```
