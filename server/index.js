@@ -48,6 +48,9 @@ app.get('/api/build', (_req, res) => res.json({
   ...(appAccessGate.slug ? { gate: appAccessGate.slug } : {}),
 }));
 
+// Export / delete my data. Before the login check: auth calls it with a one-time ticket.
+app.post('/api/user-data', require('./user-data')({ authUrl: AUTH_INTERNAL_URL }));
+
 // ── Stateless SSO auth ────────────────────────────────────────────────────────
 //
 // From @octopus-security/auth-client. What was here — parse the cookie, POST it
