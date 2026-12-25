@@ -2,38 +2,17 @@
    index.html sets data-app="games" data-theme="dark": the arcade is dark-only. */
 @import 'octopus-kit/tokens/tokens.css';
 @import 'octopus-kit/tokens/accents.css';
+/* The kit's base: layout and text rules 1-7, 16px inputs, 44px buttons, focus ring, reduced motion. */
+@import 'octopus-kit/ui/base.css';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ── Layout and text rules (octopus-kit docs/layout.md; not in a tagged kit yet,
-      so mirrored here until the kit tag that carries them is adopted) ───────── */
-* { box-sizing: border-box; }
-html { background: var(--o-bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body {
-  margin: 0;
-  padding: 0;
-  background: var(--o-bg);
-  color: var(--o-text);
-  font-family: var(--o-font-sans);
-  min-height: 100vh;
-  min-height: 100dvh;
-  overflow-x: clip;
-  overflow-wrap: break-word;
-  hyphens: manual;
-  -webkit-font-smoothing: antialiased;
-}
-code, kbd { overflow-wrap: anywhere; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-pre { overflow-x: auto; }
-img, video { max-width: 100%; }
+/* ── What this app adds to the kit base ─────────────────────────────────────── */
+body { padding: 0; -webkit-font-smoothing: antialiased; }
 canvas { display: block; }
 [hidden] { display: none !important; }
-input, select, textarea { font-size: 16px; }
-:focus-visible { outline: 2px solid var(--o-accent); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-}
 
 /* ── Chrome ─────────────────────────────────────────────────────────────────── */
 .g-header {
@@ -273,7 +252,7 @@ input, select, textarea { font-size: 16px; }
 .g-power[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 .g-power.is-active { cursor: grabbing; border-color: var(--o-accent); }
 .g-power:focus-visible { outline: 2px solid var(--o-accent); outline-offset: 2px; }
-.g-power-fill { position: absolute; right: 0; top: 0; bottom: 0; width: var(--p, 0%); background: #3ecf6e; opacity: 0.55; pointer-events: none; }
+.g-power-fill { position: absolute; right: 0; top: 0; bottom: 0; width: var(--p, 0%); background: var(--o-success); opacity: 0.55; pointer-events: none; }
 .g-power-read { position: relative; font-size: 0.9375rem; font-weight: 700; color: var(--o-text, inherit); pointer-events: none; font-variant-numeric: tabular-nums; }
 .g-hint { font-size: 0.875rem; color: var(--o-dim); }
 .g-keyhint { display: none; font-size: 0.8125rem; color: var(--o-dim); white-space: nowrap; }
@@ -308,11 +287,11 @@ input, select, textarea { font-size: 16px; }
   position: absolute; z-index: 15; left: 50%; top: 10px; transform: translate(-50%, 0);
   max-width: min(32rem, calc(100% - 24px)); display: flex; align-items: center; gap: 10px;
   padding: 10px 16px; border-radius: 14px; font-size: 1.0625rem; font-weight: 700;
-  background: color-mix(in srgb, var(--o-danger) 88%, #000); color: #fff; box-shadow: var(--o-shadow-2);
+  background: color-mix(in srgb, var(--o-danger) 88%, black); color: white; box-shadow: var(--o-shadow-2);
   animation: g-toast-in 220ms var(--o-ease);
 }
-.g-toast[data-kind="info"] { background: color-mix(in srgb, var(--o-info) 80%, #000); }
-.g-toast[data-kind="check"] { background: color-mix(in srgb, var(--o-warn) 85%, #000); color: #111; }
+.g-toast[data-kind="info"] { background: color-mix(in srgb, var(--o-info) 80%, black); }
+.g-toast[data-kind="check"] { background: color-mix(in srgb, var(--o-warn) 85%, black); color: var(--o-accent-ink); }
 .g-toast[hidden] { display: none; }
 @keyframes g-toast-in { from { opacity: 0; transform: translate(-50%, -10px); } to { opacity: 1; transform: translate(-50%, 0); } }
 

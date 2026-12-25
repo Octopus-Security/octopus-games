@@ -139,9 +139,9 @@ test/                  node --test; boots.test.js loads the real entrypoint
 
 `client/src/style.css` takes its tokens from octopus-kit (`--o-*`, and the Games accent under
 `data-app="games"`, set on `<html>` with `data-theme="dark"`: the arcade is dark-only). The kit
-is pinned by tag the same way other apps do it, as a codeload tarball in `client/package.json`.
-The layout and text rules from the kit's `docs/layout.md` are mirrored in that file until a tagged
-kit carries them. Board games share one screen, `client/src/play/gameScreen.ts`: turn banner,
+is pinned by commit the same way other apps do it, as a codeload tarball in `client/package.json`.
+The layout and text rules (and 16px inputs, 44px buttons, the focus ring) come from the kit's
+`ui/base.css`, imported at the top of that file; it holds only what the arcade adds. Board games share one screen, `client/src/play/gameScreen.ts`: turn banner,
 a panel per player, the board, a toolbar. Chess and pool both draw into it, whether online,
 pass and play or against the computer.
 
