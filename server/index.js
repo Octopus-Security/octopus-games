@@ -288,7 +288,9 @@ app.get('/m/:token', async (req, res) => {
 app.get('/modpack/:serverId', (req, res) => {
   const serverId = safeParam('serverId', req.params.serverId);
   if (!serverId) return res.status(404).send('Not found');
-  return proxyCortex(req, res, `/modpack/${serverId}`);
+  // ?t= is the invite: without it cortex tells an invited friend to ask the host for the password.
+  const t = safeParam('token', req.query.t);
+  return proxyCortex(req, res, `/modpack/${serverId}${t ? `?t=${t}` : ''}`);
 });
 
 // Mod file downloads
