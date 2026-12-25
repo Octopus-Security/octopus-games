@@ -1,4 +1,5 @@
 const { Sequelize, DataTypes } = require('sequelize');
+const { syncSafely } = require('octopus-kit/server');
 const path = require('path');
 const { defineMatchModels } = require('./multiplayer/models');
 
@@ -83,7 +84,8 @@ const multiplayer = {};
 
 async function initDb() {
   await sequelize.authenticate();
-  await sequelize.sync({ alter: true });
+  // Never sync({ alter: true }): it allowed only one recipe per game (octopus-kit docs/server.md).
+  await syncSafely(sequelize);
   // Owner/lookup indexes. Idempotent; sync() does not reliably add indexes to an
   // existing table, so these are explicit.
   for (const sql of [
