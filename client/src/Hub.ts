@@ -45,6 +45,8 @@ interface GameServer {
   instructions?: string[];
 }
 
+const MIND_URL = 'https://math.octopustechnology.net/?view=mind';
+
 const GAMES: GameDef[] = [
   {
     slug: 'octopus-punch',
@@ -108,6 +110,16 @@ const GAMES: GameDef[] = [
     category: 'Arcade',
     available: true,
     launch: launchSnake,
+  },
+  {
+    slug: 'mind-training',
+    title: 'Mind training',
+    description: 'Memory, spelling, number sense and speed, about 5 minutes a day. Opens in Octopus Math.',
+    emoji: '🧠',
+    category: 'Brain',
+    available: true,
+    // The drills and their levels live in Math, so there is one copy of each and one score.
+    launch: () => { window.location.href = MIND_URL; },
   },
 ];
 
@@ -520,6 +532,7 @@ export function renderHub(user: User | null, onRefresh: () => void): HTMLElement
     Puzzle: 'bg-blue-900/40 text-blue-400',
     Cards: 'bg-green-900/40 text-green-400',
     Arcade: 'bg-purple-900/40 text-purple-400',
+    Brain: 'bg-pink-900/40 text-pink-400',
   };
 
   const ACCESS_LABELS: Record<string, string> = { public: 'Public', members: 'Members', whitelist: 'Whitelist' };
