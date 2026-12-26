@@ -1,6 +1,6 @@
 # octopus-games
 
-A browser arcade — six games, plus chess and pool (online, pass and play, or against the computer) — plus a reference wiki with crafting recipes,
+A browser arcade — seven games, a card for Mind training in Math, plus chess and pool (online, pass and play, or against the computer) — plus a reference wiki with crafting recipes,
 per-account goals and remappable controls.
 
 Node + Express, Sequelize over SQLite, single sign-on shared with the rest of
