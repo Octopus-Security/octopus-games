@@ -187,3 +187,42 @@ Additive only — `ALTER TABLE … ADD COLUMN`, nullable, and safe to run twice.
 Never `sync({ force: true })`, and back the volume up before any
 `sync({ alter: true })`. Save data is the one thing here that cannot be
 regenerated.
+
+## Routes
+
+`server/index.js` mounts the routers in `server/routes/` and `server/multiplayer/service.js`. Guests get the public pages (share links, modpack downloads, the wiki, the public server list, the client in guest mode). A signed-in account that has been refused the app is refused everywhere but `/logout`. "Admin" is the configured owner account or any account with the admin role.
+
+| Path | Method | Auth | Purpose |
+|---|---|---|---|
+| `/health`, `/api/build` | GET | none | liveness and build stamp |
+| `/api/user-data` | POST | one-time ticket from auth | export or delete one person's data |
+| `/logout` | GET, POST | none | redirects to auth's sign-out and back |
+| `/api/me` | GET | signed in (401 otherwise) | who is signed in |
+| `/api/games/:slug/save` | GET, POST | signed in | load or keep a game save |
+| `/api/play/types` | GET | signed in | the games that can be played online |
+| `/api/play/challenges`, `/api/play/invites` | POST | signed in | challenge an account, or make an invite link |
+| `/api/play/matches` | GET | signed in | your matches |
+| `/api/play/matches/:id/accept`, `/decline`, `/cancel`, `/revoke-invite` | POST | signed in | answer or withdraw a challenge or invite |
+| `/play/m/:id`, `/play/m/:id/state`, `/play/m/:id/events` | GET | none (the match's own players) | open a match, read its state, follow its moves |
+| `/play/m/:id/moves` | POST | the match's player | make a move |
+| `/play/m/:id/adopt` | POST | signed in | keep a guest match on your account |
+| `/play/i/:token`, `/info`, `/state`, `/events` | GET | the invite link | open an invite and follow it |
+| `/play/i/:token/claim` | POST | the invite link | take the free seat |
+| `/api/wiki/search`, `/page`, `/pokedex`, `/pokedex-list`, `/ror2-chars`, `/games`, `/controls-defaults` | GET | none | game reference lookups |
+| `/api/wiki/controls/:game` | GET, PUT, DELETE | signed in | your control layout for a game |
+| `/api/wiki/controls/:game/default` | GET | none | the default layout |
+| `/api/wiki/controls/:game/default` | PUT | signed in | set the default layout |
+| `/api/crafting/:game/classes`, `/browse`, `/recipe`, `/used-in` | GET | none | crafting lookups |
+| `/api/crafting/:game/override` | GET, PUT, DELETE | admin | correct a crafting entry |
+| `/api/crafting/goals` | GET, POST | signed in | your crafting goals |
+| `/api/crafting/goals/:id` | PUT, DELETE | signed in | change or remove a goal (removed at once, no confirm) |
+| `/api/public/game-servers`, `/api/public/game-servers/:id` | GET | none (per-server visibility applies) | the game servers list, through cortex |
+| `/m/:token` | GET | the link | short link to a modpack page, resolved by cortex |
+| `/modpack/:serverId`, `/modpack/:serverId/download/:modId` | GET | none (`?t=` is the invite) | modpack page and mod downloads |
+| `/api/public/arcade-visibility` | GET | none | which arcade games are shown |
+| `/api/admin/arcade-visibility` | PATCH | admin | show or hide arcade games |
+| `/api/admin/game-servers/:id/visibility` | PATCH | admin | who may see a game server |
+| `/api/admin/users` | GET | admin | accounts list |
+| `*` | GET | none | the client (`client/dist`) |
+
+Keep this table in the same commit as a route change.
