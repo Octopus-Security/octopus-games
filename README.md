@@ -179,7 +179,8 @@ npm test
 
 `npm install` needs access to `@octopus-security/auth-client`, which is a
 private package on GitHub Packages; without credentials it 404s and installs
-nothing.
+nothing. To run the tests anyway, `node ../octopus-vault/scripts/lenders.mjs octopus-games`
+prints a `NODE_PATH` that borrows the modules from sibling repos on that machine.
 
 ## Migrations
 
